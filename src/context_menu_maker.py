@@ -1,13 +1,10 @@
 from pathlib import Path
 import sys
 
-# Change this to the name of your compiled PyInstaller executable.
 APP_EXE_NAME = "SourceMod Installer.exe"
 
-# Name shown when right-clicking a folder.
 MENU_NAME = "Install Source Mod"
 
-# Keep this identifier the same in both generated registry files.
 REGISTRY_KEY = r"Software\Classes\Directory\shell\InstallSourceMod"
 
 
@@ -17,7 +14,6 @@ def reg_string(value: str) -> str:
 
 
 def main():
-    # The executable is expected to be in the same directory as this script.
     if getattr(sys, 'frozen', False):
         output_dir = Path(sys.executable).resolve().parent
     else:
@@ -29,7 +25,6 @@ def main():
         input("Press Enter to exit...")
         return
 
-    # Registry command: "full path to exe" "%1"
     command = f'"{exe_path}" "%1"'
 
     install_contents = (
