@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 a = Analysis(
-    ['src/main.py'],
+    ['src/source_mod_install.py'],
     pathex=[],
     binaries=[],
     datas=[],
